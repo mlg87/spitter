@@ -4,6 +4,8 @@ Local dictation for macOS, in the menu bar. Hold a hotkey, talk, let go — the 
 whatever you were typing into. Everything is transcribed **on-device** by Apple's Speech framework;
 no audio, and no transcript, ever leaves your Mac.
 
+Website: [spitter.masoncod.es](https://spitter.masoncod.es)
+
 Default hotkey: **hold Fn**.
 
 ## Install
