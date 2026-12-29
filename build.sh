@@ -35,7 +35,7 @@ ARCHS="${ARCHS:-arm64 x86_64}"
 # certificate instead, so rebuilds keep the grant. Create one named "Spitter Dev" (see the README)
 # and this picks it up automatically; CI has no such certificate and falls back to ad-hoc.
 DEV_IDENTITY="Spitter Dev"
-if [[ -z "${CODESIGN_IDENTITY:-}" ]] && security find-identity -v -p codesigning 2>/dev/null | grep -qF "$DEV_IDENTITY"; then
+if [[ -z "${CODESIGN_IDENTITY:-}" ]] && grep -qF "$DEV_IDENTITY" <<<"$(security find-identity -v -p codesigning 2>/dev/null)"; then
     CODESIGN_IDENTITY="$DEV_IDENTITY"
     echo "--> Using stable local signing identity: ${DEV_IDENTITY}"
 fi
